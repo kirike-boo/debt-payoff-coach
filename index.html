@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Debt Payoff Coach – เดโม</title>
+<title>Debt Payoff Coach – เดโม v2</title>
+<meta name="claude:search" content="เครื่องมือเดโมช่วยวางแผนโปะหนี้หลายก้อน เปรียบเทียบแผน Avalanche กับ Snowball ดูวันหมดหนี้และดอกเบี้ยรวม มีคะแนนความพร้อมทางการเงินและเกณฑ์พื้นฐานก่อนพิจารณาลงทุน ข้อมูลทั้งหมดเป็นตัวอย่างสมมุติ เหมือนเครื่องคิดเลขหนี้และผู้ช่วยวางแผนการเงินส่วนบุคคล">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Design tokens taken from Figma file "Debt Payoff Coach – Demo UI", frame 4:2 */
+/* Design tokens from Figma file "Debt Payoff Coach – Demo UI", frame 4:2 */
 :root{
   --bg:#F4F6FA; --card:#FFFFFF; --hero:#FFFFFF; --line:#E2E8F0; --field:#F8FAFC;
-  --text:#1A2433; --muted:#5B6B82; --head:#0B2A5B; --navy:#0B2A5B; --btn:#0B2A5B;
+  --text:#1A2433; --muted:#5B6B82; --head:#0B2A5B; --btn:#0B2A5B;
   --red:#D62839; --redBg:#FDECEE; --green:#1E9E6A; --greenBg:#E6F6EF;
   --blueBg:#EAF0FA; --amberBg:#FFF4E0; --amberText:#8A5A00;
   --gray:#8A97AB; --gold:#E8A317; --ava:#0B2A5B; --chipSel:#0B2A5B;
@@ -40,7 +41,7 @@
 }
 html{background:#0B2A5B;scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Thai','Sarabun',Tahoma,sans-serif;font-size:14px;line-height:1.4}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Noto Sans Thai','Sarabun',Tahoma,sans-serif;font-size:14px;line-height:1.45}
 h1,h2,h3,p{margin:0}
 .wrap{max-width:1280px;margin:0 auto}
 header{background:#0B2A5B;padding:18px 40px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -48,12 +49,12 @@ header{background:#0B2A5B;padding:18px 40px;display:flex;align-items:center;just
 .logo{width:36px;height:36px;border-radius:8px;background:#D62839;color:#fff;font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
 .brand b{display:block;color:#fff;font-size:18px;font-weight:700}
 .brand span{display:block;color:#B8C7E0;font-size:11px}
-.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600;white-space:nowrap}
-.demo{background:#FFF4E0;color:#8A5A00}
+.pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:600}
+.demo{background:#FFF4E0;color:#8A5A00;white-space:nowrap}
 .hero{background:var(--hero);padding:28px 40px}
 .hero h1{font-size:28px;font-weight:700;color:var(--head)}
 .hero p{margin-top:6px;color:var(--muted)}
-main{display:grid;grid-template-columns:440px 1fr;gap:24px;padding:32px 40px 16px;align-items:start}
+main{display:grid;grid-template-columns:460px 1fr;gap:24px;padding:32px 40px 16px;align-items:start}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 .card h2{font-size:18px;font-weight:700;color:var(--head)}
 .card h3{font-size:16px;font-weight:700;color:var(--head)}
@@ -63,19 +64,32 @@ main{display:grid;grid-template-columns:440px 1fr;gap:24px;padding:32px 40px 16p
 .chip{border:0;cursor:pointer;font:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;background:var(--blueBg);color:var(--head)}
 .chip[aria-pressed="true"]{background:var(--chipSel);color:#fff}
 .note{font-size:11px;color:var(--muted)}
-.drow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1.05fr) minmax(0,.75fr) minmax(0,.95fr) 24px;gap:6px;align-items:center}
-.dhead{font-size:11px;font-weight:500;color:var(--muted)}
-input{font:inherit;color:var(--text)}
+input,select{font:inherit;color:var(--text)}
 .field{width:100%;height:36px;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:0 10px;font-size:12px;min-width:0}
+select.field{padding-right:6px}
+.field.bad{border-color:var(--red)}
 .field:focus-visible,.btn:focus-visible,.chip:focus-visible,.x:focus-visible,.link:focus-visible{outline:2px solid var(--btn);outline-offset:1px}
-.x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:1;padding:0}
+.dcard{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;background:var(--field)}
+.dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dgrid label,.fgrid label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:500;color:var(--muted)}
+.dgrid .field,.fgrid .field{background:var(--card)}
+.drow1{display:flex;gap:8px;align-items:center}
+.drow1 select{flex:1 1 55%}
+.drow1 input{flex:1 1 45%}
+.x{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1;padding:0 4px}
+.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text)}
+.chk input{width:16px;height:16px}
 .link{border:0;background:transparent;color:var(--head);font:inherit;font-size:12px;font-weight:600;cursor:pointer;text-align:left;padding:0;width:max-content}
 .link[disabled]{color:var(--muted);cursor:not-allowed}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 label.l{font-size:12px;font-weight:500;color:var(--muted)}
 .extra{height:40px;font-size:14px;font-weight:600}
 .btn{border:0;cursor:pointer;font:inherit;font-size:15px;font-weight:600;height:44px;border-radius:10px;background:var(--btn);color:#fff;width:100%}
+.msg{font-size:11px;border-radius:8px;padding:6px 10px}
+.msg.err{background:var(--redBg);color:var(--red)}
+.msg.warn{background:var(--amberBg);color:var(--amberText)}
+.msg.info{background:var(--blueBg);color:var(--head)}
 .warn{background:var(--amberBg);color:var(--amberText);border-radius:10px;padding:12px 14px;font-size:12px}
-.warn.bad{background:var(--redBg);color:var(--red)}
 .results{display:flex;flex-direction:column;gap:20px;min-width:0}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
@@ -96,14 +110,38 @@ label.l{font-size:12px;font-weight:500;color:var(--muted)}
 .rank{width:24px;height:24px;border-radius:12px;background:var(--blueBg);color:var(--head);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
 .rank.first{background:var(--chipSel);color:#fff}
 .orow .n{width:190px;font-weight:500}
-.orow .r{width:110px;font-size:12px;color:var(--muted)}
-.pv{padding:0 40px 24px}
+.orow .r{width:120px;font-size:12px;color:var(--muted)}
+.score{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:10px}
+.scorebig{font-size:44px;font-weight:700;color:var(--head);line-height:1}
+.scorebig small{font-size:14px;font-weight:500;color:var(--muted)}
+.bars{flex:1 1 260px;display:flex;flex-direction:column;gap:8px;min-width:240px}
+.bar{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;font-size:12px}
+.bar .tr{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar .fl{height:100%;background:var(--ava)}
+.gates{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.gate{display:flex;gap:10px;align-items:flex-start;font-size:12px;border-radius:10px;padding:8px 12px}
+.gate.ok{background:var(--greenBg);color:var(--green)}
+.gate.no{background:var(--redBg);color:var(--red)}
+.gate b{flex:none}
+.pv{padding:0 40px 16px}
 .pvscroll{overflow-x:auto;margin-top:8px}
 .pvtable{min-width:720px;display:grid;grid-template-columns:260px 110px repeat(3,minmax(190px,1fr));gap:12px;align-items:center}
 .pvtable .h{font-size:11px;font-weight:500;color:var(--muted);display:flex;align-items:center;gap:6px}
 .pvtable .h .field{width:64px;height:28px;text-align:right}
 .pvtable .c{padding:8px 0;font-size:13px}
 .pvtable .c.nm{font-weight:500}
+.lock{background:var(--amberBg);color:var(--amberText);border-radius:12px;padding:16px;font-size:13px;display:flex;flex-direction:column;gap:8px}
+.lock b{font-size:15px}
+.sec{padding:0 40px 16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
+.stat{background:var(--blueBg);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.stat b{font-size:22px;color:var(--head)}
+.stat span{font-size:12px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:8px}
+.step{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:12px}
+.step b{display:block;color:var(--head);margin-bottom:4px;font-size:13px}
+.list{margin:6px 0 0;padding-left:18px;font-size:12px}
+.list li{margin:3px 0}
 footer{background:#0B2A5B;padding:20px 40px;color:#fff}
 footer p:first-child{font-size:12px;font-weight:500}
 footer p:last-child{font-size:11px;color:#B8C7E0;margin-top:4px}
@@ -111,42 +149,52 @@ footer p:last-child{font-size:11px;color:#B8C7E0;margin-top:4px}
 @media (max-width:980px){
   main{grid-template-columns:1fr;padding:20px 16px 8px}
   header,.hero,footer{padding-left:16px;padding-right:16px}
-  .pv{padding:0 16px 20px}
+  .pv,.sec{padding:0 16px 16px}
   .hero h1{font-size:22px}
+  .cols3,.steps{grid-template-columns:1fr}
 }
-@media (max-width:700px){ .plans{grid-template-columns:1fr} .orow .n{width:auto;flex:1 1 140px} }
+@media (max-width:700px){ .plans{grid-template-columns:1fr} .orow .n{width:auto;flex:1 1 140px} .bar{grid-template-columns:110px 1fr 48px} .fgrid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
   <div class="brand"><div class="logo">D</div><div><b>Debt Payoff Coach</b><span>Trinity Hackathon 2026 · Track 2: Wealth for Everyone</span></div></div>
-  <span class="pill demo">DEMO · ข้อมูลสมมุติ</span>
+  <span class="pill demo">DEMO v2 · ข้อมูลสมมุติ</span>
 </header>
 <section class="hero">
   <h1>รู้ลำดับโปะหนี้ รู้วันหมดหนี้ รู้ว่าเมื่อไรพร้อมเริ่มลงทุน</h1>
-  <p>ใส่หนี้ของคุณ แล้วเปรียบเทียบแผน Avalanche กับ Snowball ทันที พร้อมดูว่าหนี้ก้อนไหนควรโปะก่อนลงทุน</p>
+  <p>ใส่หนี้และสถานะการเงินของคุณ ดูแผนโปะหนี้ คะแนนความพร้อมทางการเงิน และเกณฑ์พื้นฐานก่อนพิจารณาลงทุน</p>
 </section>
 
 <main>
-  <section class="card stack" id="inputCard" aria-label="กรอกหนี้">
-    <h2>1  กรอกหนี้ของคุณ</h2>
-    <div class="chips" id="chips"><small>ลองตัวอย่าง:</small></div>
-    <p class="note" id="presetNote"></p>
-    <div>
-      <div class="drow dhead"><span>ชื่อหนี้</span><span>ยอดคงเหลือ</span><span>ดอกเบี้ย/ปี %</span><span>ขั้นต่ำ/เดือน</span><span></span></div>
-    </div>
-    <div class="stack" id="rows" style="gap:8px;margin-top:-8px"></div>
-    <button class="link" id="addBtn" type="button">+ เพิ่มหนี้ (สูงสุด 5 ก้อน)</button>
-    <label class="l" for="extra">เงินโปะเพิ่มต่อเดือน (นอกเหนือจากขั้นต่ำ) · บาท</label>
-    <input class="field extra" id="extra" inputmode="decimal" autocomplete="off">
-    <div id="warns" class="stack" style="gap:8px"></div>
-    <button class="btn" id="calcBtn" type="button">คำนวณแผนโปะหนี้</button>
-    <p class="note">คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูลของคุณ</p>
-  </section>
+  <div class="stack">
+    <section class="card stack" aria-label="กรอกหนี้">
+      <h2>1  กรอกหนี้ของคุณ</h2>
+      <div class="chips" id="chips"><small>ลองตัวอย่าง:</small></div>
+      <p class="note" id="presetNote"></p>
+      <div class="stack" id="debts" style="gap:10px"></div>
+      <button class="link" id="addBtn" type="button">+ เพิ่มหนี้ (สูงสุด 5 ก้อน)</button>
+      <label class="l" for="extra">เงินโปะเพิ่มต่อเดือน (นอกเหนือจากขั้นต่ำ) · บาท</label>
+      <input class="field extra" id="extra" inputmode="decimal" autocomplete="off">
+    </section>
+    <section class="card stack" aria-label="สถานะการเงิน">
+      <h2>2  สถานะการเงินของคุณ</h2>
+      <div class="fgrid">
+        <label>รายได้ต่อเดือน (บาท)<input class="field" id="income" inputmode="decimal" autocomplete="off"></label>
+        <label>ค่าใช้จ่ายจำเป็นต่อเดือน (บาท)<input class="field" id="expense" inputmode="decimal" autocomplete="off"></label>
+        <label>เงินสำรองฉุกเฉินที่มี (บาท)<input class="field" id="saving" inputmode="decimal" autocomplete="off"></label>
+      </div>
+      <p class="note">ค่าใช้จ่ายจำเป็น = ค่าที่พัก อาหาร เดินทาง สาธารณูปโภค (ไม่รวมยอดผ่อนหนี้) · ใช้คำนวณคะแนนความพร้อมและเกณฑ์พื้นฐาน</p>
+      <div id="warns" class="stack" style="gap:8px"></div>
+      <button class="btn" id="calcBtn" type="button">ดูผลการวิเคราะห์</button>
+      <p class="note">คำนวณในเบราว์เซอร์ ไม่เก็บข้อมูลของคุณ</p>
+    </section>
+  </div>
 
   <div class="results" id="results">
     <div class="plans" id="plans"></div>
+    <section class="card" id="readiness"></section>
     <section class="card chartwrap"><h3>ยอดหนี้รวมคงเหลือ (60 เดือนแรก)</h3><div id="chart" style="margin-top:12px"></div>
       <div class="legend"><span><i style="background:var(--gray)"></i>จ่ายขั้นต่ำอย่างเดียว</span><span><i style="background:var(--ava)"></i>Avalanche</span><span><i style="background:var(--gold)"></i>Snowball</span></div></section>
     <section class="card"><h3>ลำดับโปะของแผน Avalanche</h3><div class="order" id="order"></div></section>
@@ -156,70 +204,224 @@ footer p:last-child{font-size:11px;color:#B8C7E0;margin-top:4px}
 <section class="pv">
   <div class="card stack" style="gap:12px">
     <h2>โปะหนี้ หรือ เริ่มลงทุน?</h2>
-    <p class="note" style="font-size:12px">เทียบดอกเบี้ยหนี้ (ต้นทุนแน่นอน) กับผลตอบแทนคาดหวัง (ไม่แน่นอน) · ผลตอบแทนด้านล่างเป็นสมมติฐานเพื่อสาธิต ไม่ใช่การคาดการณ์ ปรับตัวเลขได้</p>
-    <div class="pvscroll"><div class="pvtable" id="pv"></div></div>
-    <div class="warn">ข้อควรระวัง: ควรมีเงินสำรองฉุกเฉินก่อน ไม่ควรหยุดจ่ายขั้นต่ำเพื่อไปลงทุน และไม่แนะนำให้กู้หรือใช้บัตรเพิ่มเพื่อลงทุน ผลตอบแทนในอดีตไม่รับประกันอนาคต</div>
+    <div id="pvBox"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="card">
+    <h2>ทำไมเรื่องนี้สำคัญ: ข้อมูลอ้างอิง</h2>
+    <div class="cols3">
+      <div class="stat"><b>85.9%</b><span>หนี้ครัวเรือนไทยต่อ GDP ไตรมาส 1 ปี 2569 (ยอดหนี้ 16.41 ล้านล้านบาท)</span><span class="note">ที่มา: ธปท. ตามรายงานข่าวอมรินทร์ทีวี</span></div>
+      <div class="stat"><b>3.13 ล้านราย</b><span>ลูกหนี้เสียที่มียอดหนี้ไม่เกิน 100,000 บาท คิดเป็น 6 ใน 10 ของลูกหนี้ NPL 5.14 ล้านราย (ต้นไตรมาส 2/2569)</span><span class="note">ที่มา: เครดิตบูโร ตามรายงานกรุงเทพธุรกิจ</span></div>
+      <div class="stat"><b>3.1% → 4.3%</b><span>สัดส่วนหนี้กำลังจะเสีย (SM) ที่เพิ่มขึ้น สะท้อนว่าลูกหนี้เริ่มเลี้ยงงวดไม่ไหว</span><span class="note">ที่มา: เครดิตบูโร ตามรายงานไทยโพสต์</span></div>
+    </div>
+    <p class="note" style="margin-top:10px">ตัวเลขอ้างอิงจากรายงานข่าวที่สรุปข้อมูล ธปท. และเครดิตบูโร ควรตรวจกับต้นฉบับก่อนนำไปอ้างในที่อื่น · ตัวเลขเหล่านี้บอกขนาดของปัญหา ไม่ได้ระบุจำนวนผู้ใช้เป้าหมายของเครื่องมือนี้โดยตรง</p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="card">
+    <h2>จาก "ปลดหนี้" สู่ "เริ่มลงทุน" อย่างเป็นขั้นตอน (แนวคิดต่อยอดกับ Trinity)</h2>
+    <div class="steps">
+      <div class="step"><b>1. จัดการหนี้ดอกเบี้ยสูง</b>ใช้แผนโปะหนี้ที่ประหยัดดอกเบี้ยและชำระไม่ขาด</div>
+      <div class="step"><b>2. สร้างเงินสำรอง</b>สะสมเงินสำรองฉุกเฉินให้ถึงเกณฑ์ ไม่มีหนี้ค้างชำระ</div>
+      <div class="step"><b>3. ผ่านเกณฑ์พื้นฐาน</b>ระบบตรวจ 4 ข้อ ก่อนแสดงข้อมูลเปรียบเทียบเรื่องลงทุน</div>
+      <div class="step"><b>4. เริ่มลงทุนครั้งแรก</b>ไอเดียต่อยอด: เชื่อมไปการให้ความรู้และการเปิดพอร์ตแรกกับ Trinity โดยผู้ใช้ยินยอมและตัดสินใจเอง</div>
+    </div>
+    <h3 style="margin-top:16px;font-size:14px">แนวคิดโมเดลรายได้ (สมมติฐานที่ต้องพิสูจน์)</h3>
+    <ul class="list">
+      <li><b>ลูกค้าลงทุนรายใหม่ของ Trinity:</b> ผู้ใช้ที่ผ่านเกณฑ์และยินยอมเปิดพอร์ต สร้างรายได้จากค่าธรรมเนียมตามผลิตภัณฑ์ที่เลือกเอง วัดจากอัตราผ่านเกณฑ์ × อัตราสมัคร × รายได้ต่อบัญชี</li>
+      <li><b>โปรแกรมสุขภาพการเงินสำหรับองค์กรและมหาวิทยาลัย:</b> ค่าบริการต่อผู้ใช้ สำหรับพนักงานใหม่หรือนักศึกษาจบใหม่</li>
+      <li><b>ไม่ใช้โมเดลนายหน้าสินเชื่อ:</b> เพื่อไม่ให้ผลประโยชน์ขัดกับเป้าหมายลดภาระหนี้ของผู้ใช้</li>
+    </ul>
   </div>
 </section>
 
 <footer>
-  <p>เครื่องมือนี้ประกอบการตัดสินใจ ไม่ใช่คำแนะนำทางการเงินเฉพาะบุคคล · ข้อมูลทั้งหมดเป็นตัวอย่างสมมุติ</p>
-  <p>สมมติฐาน: ดอกเบี้ยคงที่ คิดรายเดือน · ไม่รวมค่าธรรมเนียม/ค่าปรับ · ไม่มีการกู้เพิ่ม · จ่ายครบทุกเดือน · จำลองสูงสุด 120 เดือน</p>
+  <p>เครื่องมือนี้ประกอบการตัดสินใจ ไม่ใช่คำแนะนำทางการเงินเฉพาะบุคคล · ข้อมูลทั้งหมดเป็นตัวอย่างสมมุติ · คะแนนและเกณฑ์เป็นการออกแบบเบื้องต้นสำหรับเดโม ต้องตรวจสอบเพิ่มก่อนใช้จริง</p>
+  <p>สมมติฐาน: ดอกเบี้ยคงที่ คิดรายเดือน · รวมค่าธรรมเนียมรายปีที่ผู้ใช้กรอก (หารรายเดือน) · ไม่รวมค่าปรับ/ค่าติดตามทวงถาม · ไม่มีการกู้เพิ่ม · จ่ายครบทุกเดือน · จำลองสูงสุด 120 เดือน</p>
 </footer>
 </div>
 
-<script>
-const PRESETS = {
-  P1:{label:'P1 = นักศึกษาปีสุดท้าย หนี้ 2 ก้อน',extra:1000,debts:[['บัตรเครดิต',15000,16,750],['ผ่อนมือถือ',18000,0,1500]]},
-  P2:{label:'P2 = เด็กจบใหม่ มีหนี้ 4 ก้อน',extra:2500,debts:[['กยศ.',80000,1,700],['บัตรเครดิต',32000,16,1600],['สินเชื่อส่วนบุคคล',50000,25,2000],['ผ่อนโน้ตบุ๊ก',24000,0,2000]]},
-  P3:{label:'P3 = ฟรีแลนซ์ บัตร 2 ใบ + บัตรกดเงินสด',extra:2000,debts:[['บัตร A',20000,16,1000],['บัตร B',35000,16,1750],['บัตรกดเงินสด',25000,25,1250]]},
-  P4:{label:'P4 = หนี้น้อย บัตร 1 ใบ + ยืมเพื่อน',extra:1500,debts:[['บัตรเครดิต',9000,16,450],['ยืมเพื่อน',4000,0,500]]},
-  P5:{label:'P5 = หนี้หนัก 5 ก้อน',extra:4000,debts:[['กยศ.',45000,1,500],['บัตร A',7000,16,350],['บัตร B',19000,16,950],['กู้ส่วนบุคคล',38000,25,1700],['ผ่อนแอร์',11000,0,1100]]}
-};
-const MAX_DEBTS = 5;
-const state = { preset:'P2', debts:[], extra:'', returns:[3,6,9] };
-
-const $ = s => document.querySelector(s);
-const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-const pct = r => { const p = r * 100; return (Number.isInteger(p) ? p : +p.toFixed(1)) + '%'; };
-const num = s => { const v = parseFloat(String(s).replace(/,/g, '')); return isFinite(v) ? v : 0; };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-function sim(debts, extra, mode){
-  let bal = debts.map(d => d.a), m = 0, totInt = 0;
-  const budget = debts.reduce((s, d) => s + d.m, 0) + (mode === 'min' ? 0 : extra);
-  const sum = a => a.reduce((x, y) => x + y, 0);
-  const totals = [sum(bal)], done = debts.map(() => null);
-  while (m < 120 && sum(bal) > 0.005){
-    m++;
-    const ints = bal.map((b, i) => Math.round(b * debts[i].r / 12 * 100) / 100);
-    const mins = bal.map((b, i) => Math.min(b + ints[i], debts[i].m));
-    const need = bal.map((b, i) => b + ints[i] - mins[i]);
-    let R = mode === 'min' ? 0 : budget - sum(mins);
-    const act = bal.map((b, i) => i).filter(i => bal[i] > 0.005);
-    let od = [];
-    if (mode === 'ava') od = act.sort((x, y) => debts[y].r - debts[x].r || x - y);
-    if (mode === 'snow') od = act.sort((x, y) => bal[x] - bal[y] || x - y);
-    const ex = debts.map(() => 0);
-    for (const i of od){ ex[i] = Math.max(0, Math.min(need[i], R)); R -= ex[i]; }
-    bal = need.map((n, i) => Math.round((n - ex[i]) * 100) / 100);
-    totInt += sum(ints);
-    bal.forEach((b, i) => { if (b <= 0.005 && done[i] === null) done[i] = m; });
-    totals.push(sum(bal));
+<script id="engine">
+const ENGINE = (() => {
+  const TYPES = {
+    credit_card: { label: 'บัตรเครดิต / บัตรกดเงินสด', kind: 'balance' },
+    personal_loan: { label: 'สินเชื่อส่วนบุคคล', kind: 'balance' },
+    installment: { label: 'ผ่อนสินค้า (งวดคงที่)', kind: 'installment' },
+    student_loan: { label: 'กยศ.', kind: 'balance' },
+    other: { label: 'ยืมคนรู้จัก / อื่น ๆ', kind: 'balance' }
+  };
+  const fmt = n => Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  // parse: null = blank, NaN = not a number
+  const pn = s => {
+    if (s === null || s === undefined) return null;
+    const t = String(s).replace(/,/g, '').trim();
+    if (t === '') return null;
+    const v = Number(t);
+    return Number.isFinite(v) ? v : NaN;
+  };
+  // monthly effective rate of an installment: pay = a*i/(1-(1+i)^-n)
+  function flatToEffective(a, n, pay) {
+    if (pay * n <= a + 1e-9) return 0;
+    let lo = 0, hi = 1;
+    for (let k = 0; k < 200; k++) {
+      const mid = (lo + hi) / 2;
+      const p = a * mid / (1 - Math.pow(1 + mid, -n));
+      if (p > pay) hi = mid; else lo = mid;
+    }
+    return (lo + hi) / 2;
   }
-  while (totals.length < 121) totals.push(totals[totals.length - 1]);
-  return { month: sum(bal) <= 0.005 ? m : null, interest: totInt, totals, done };
-}
+  function normalize(raw) {
+    const type = TYPES[raw.t] ? raw.t : 'credit_card';
+    const kind = TYPES[type].kind;
+    const name = (raw.n || '').trim() || TYPES[type].label;
+    const errors = [], warns = [], info = [];
+    let d = null;
+    if (kind === 'installment') {
+      const nn = pn(raw.nn), pay = pn(raw.pay), rf = pn(raw.rf);
+      if (nn === null && pay === null && rf === null) return { blank: true, errors, warns, info, d: null };
+      if (nn === null || Number.isNaN(nn)) errors.push('กรอกจำนวนงวดที่เหลือเป็นตัวเลข');
+      else if (!Number.isInteger(nn) || nn < 1 || nn > 120) errors.push('จำนวนงวดที่เหลือต้องเป็นจำนวนเต็ม 1-120');
+      if (pay === null || Number.isNaN(pay)) errors.push('กรอกยอดผ่อนต่องวดเป็นตัวเลข');
+      else if (pay <= 0) errors.push('ยอดผ่อนต่องวดต้องมากกว่า 0');
+      const rfv = rf === null ? 0 : rf;
+      if (Number.isNaN(rf)) errors.push('ดอกเบี้ยต้องเป็นตัวเลข (ใส่ 0 ถ้าผ่อน 0%)');
+      else if (rfv < 0 || rfv > 100) errors.push('ดอกเบี้ยแบบ flat ต้องอยู่ระหว่าง 0-100% ต่อปี');
+      if (!errors.length) {
+        const a = rfv === 0 ? pay * nn : pay * nn / (1 + rfv / 100 * nn / 12);
+        const i = rfv === 0 ? 0 : flatToEffective(a, nn, pay);
+        d = { n: name, t: type, a, r: i * 12, m: pay, fee: 0, arr: !!raw.arr, nn };
+        info.push(`ยอดคงเหลือโดยประมาณ ${fmt(a)} บาท · ดอกเบี้ยที่แท้จริงโดยประมาณ ${(i * 1200).toFixed(1)}% ต่อปี`);
+        if (rfv > 0) warns.push('ดอกเบี้ยแบบ flat คิดจากเงินต้นเดิมตลอดสัญญา ดอกเบี้ยที่แท้จริงต่อปีจึงสูงกว่าตัวเลข flat · ตรวจกับสัญญาอีกครั้ง');
+        if (nn > 60) warns.push('จำนวนงวดมากกว่า 60 เดือน ตรวจสอบตัวเลขอีกครั้ง');
+      }
+      return { blank: false, errors, warns, info, d };
+    }
+    const a = pn(raw.a), r = pn(raw.r), m = pn(raw.m), fee = pn(raw.fee);
+    if (a === null && r === null && m === null && fee === null) return { blank: true, errors, warns, info, d: null };
+    if (a === null) errors.push('กรอกยอดคงเหลือ');
+    else if (Number.isNaN(a)) errors.push('ยอดคงเหลือต้องเป็นตัวเลข');
+    else if (a <= 0) errors.push('ยอดคงเหลือต้องมากกว่า 0');
+    else if (a > 10000000) warns.push('ยอดคงเหลือเกิน 10 ล้านบาท ตรวจสอบตัวเลขอีกครั้ง');
+    if (r === null) errors.push('กรอกดอกเบี้ยต่อปี (ใส่ 0 ถ้าไม่มีดอกเบี้ย)');
+    else if (Number.isNaN(r)) errors.push('ดอกเบี้ยต้องเป็นตัวเลข');
+    else if (r < 0) errors.push('ดอกเบี้ยต้องไม่ติดลบ');
+    else if (r > 100) errors.push('ดอกเบี้ยเกิน 100% ต่อปี ตรวจสอบว่ากรอกเป็นรายเดือนหรือกรอกผิดหรือไม่');
+    else {
+      if (r > 36) warns.push('ดอกเบี้ยสูงผิดปกติ ตรวจกับสัญญาหรือใบแจ้งหนี้');
+      if (r > 0 && r < 1 && (type === 'credit_card' || type === 'personal_loan')) warns.push('ดอกเบี้ยต่ำกว่า 1% ต่อปี ใช่ตัวเลขรายเดือนหรือเปล่า');
+      if (type === 'student_loan' && r > 5) warns.push('ตรวจสอบดอกเบี้ยกับสัญญา กยศ. ของคุณอีกครั้ง');
+    }
+    let mv = 0;
+    if (m === null) warns.push('ยังไม่ระบุยอดขั้นต่ำ ระบบใช้ 0 บาท ผลอาจไม่สมจริง');
+    else if (Number.isNaN(m)) errors.push('ยอดขั้นต่ำต้องเป็นตัวเลข');
+    else if (m < 0) errors.push('ยอดขั้นต่ำต้องไม่ติดลบ');
+    else mv = m;
+    let fv = 0;
+    if (fee !== null) {
+      if (Number.isNaN(fee)) errors.push('ค่าธรรมเนียมรายปีต้องเป็นตัวเลข');
+      else if (fee < 0) errors.push('ค่าธรรมเนียมรายปีต้องไม่ติดลบ');
+      else fv = fee;
+    }
+    if (!errors.length) {
+      const cost = a * r / 100 / 12 + fv / 12;
+      if (mv < cost - 0.005) warns.push(`ยอดขั้นต่ำ (${fmt(mv)}) ต่ำกว่าดอกเบี้ย${fv ? 'และค่าธรรมเนียม' : ''}รายเดือน (${fmt(cost)}) ยอดหนี้ก้อนนี้จะไม่ลดถ้าไม่โปะเพิ่ม · ควรปรึกษาเจ้าหนี้`);
+      d = { n: name, t: type, a, r: r / 100, m: mv, fee: fv, arr: !!raw.arr };
+    }
+    return { blank: false, errors, warns, info, d };
+  }
 
-function loadPreset(k){
+  function sim(debts, extra, mode) {
+    const sum = x => x.reduce((p, q) => p + q, 0);
+    let bal = debts.map(d => d.a), m = 0, totInt = 0;
+    const budget = sum(debts.map(d => d.m)) + (mode === 'min' ? 0 : extra);
+    const pr = debts.map(d => d.r + (d.fee || 0) / d.a);
+    const totals = [sum(bal)], done = debts.map(() => null);
+    while (m < 120 && sum(bal) > 0.005) {
+      m++;
+      const ints = bal.map((b, i) => b > 0.005 ? Math.round((b * debts[i].r / 12 + (debts[i].fee || 0) / 12) * 100) / 100 : 0);
+      const mins = bal.map((b, i) => Math.min(b + ints[i], debts[i].m));
+      const need = bal.map((b, i) => b + ints[i] - mins[i]);
+      let R = mode === 'min' ? 0 : budget - sum(mins);
+      const act = bal.map((b, i) => i).filter(i => bal[i] > 0.005);
+      let od = [];
+      if (mode === 'ava') od = act.sort((x, y) => pr[y] - pr[x] || x - y);
+      if (mode === 'snow') od = act.sort((x, y) => bal[x] - bal[y] || x - y);
+      const ex = debts.map(() => 0);
+      for (const i of od) { ex[i] = Math.max(0, Math.min(need[i], R)); R -= ex[i]; }
+      bal = need.map((n, i) => Math.round((n - ex[i]) * 100) / 100);
+      totInt += sum(ints);
+      bal.forEach((b, i) => { if (b <= 0.005 && done[i] === null) done[i] = m; });
+      totals.push(sum(bal));
+    }
+    while (totals.length < 121) totals.push(totals[totals.length - 1]);
+    return { month: sum(bal) <= 0.005 ? m : null, interest: totInt, totals, done };
+  }
+
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  // Readiness score: initial hackathon design (rule-of-thumb weights, to be validated)
+  function readiness(fin, debts, extra) {
+    const income = pn(fin.income), exp = pn(fin.exp), sav = pn(fin.sav);
+    const errors = [];
+    if (income === null || exp === null || sav === null) return { ready: false, missing: true, errors };
+    if (Number.isNaN(income) || income <= 0) errors.push('รายได้ต่อเดือนต้องเป็นตัวเลขที่มากกว่า 0');
+    if (Number.isNaN(exp) || exp <= 0) errors.push('ค่าใช้จ่ายจำเป็นต่อเดือนต้องเป็นตัวเลขที่มากกว่า 0');
+    if (Number.isNaN(sav) || sav < 0) errors.push('เงินสำรองฉุกเฉินต้องเป็นตัวเลขและไม่ติดลบ');
+    if (errors.length) return { ready: false, missing: false, errors };
+    const mins = debts.reduce((s, d) => s + d.m, 0);
+    const hasArrears = debts.some(d => d.arr);
+    const efMonths = sav / exp, dsr = mins / income, surplus = income - exp - mins, sr = surplus / income;
+    const comp = {
+      ef: 30 * clamp(efMonths / 6, 0, 1),
+      dsr: 30 * clamp((0.5 - dsr) / 0.2, 0, 1),
+      cap: 25 * clamp(sr / 0.2, 0, 1),
+      arr: hasArrears ? 0 : 15
+    };
+    const score = Math.round(comp.ef + comp.dsr + comp.cap + comp.arr);
+    const gates = [
+      { id: 'arrears', pass: !hasArrears },
+      { id: 'minpay', pass: surplus >= 0 },
+      { id: 'ef', pass: efMonths >= 3 },
+      { id: 'dsr', pass: dsr <= 0.4 }
+    ];
+    const eligible = gates.every(g => g.pass);
+    const level = score >= 75 ? 'พื้นฐานค่อนข้างแข็งแรง' : score >= 50 ? 'พอใช้ ควรเสริมจุดอ่อนก่อน' : 'ควรจัดการพื้นฐานก่อน';
+    return { ready: true, income, exp, sav, mins, efMonths, dsr, surplus, sr, comp, score, gates, eligible, level, hasArrears, extraOK: extra <= Math.max(0, surplus) };
+  }
+  return { TYPES, fmt, pn, normalize, sim, readiness, flatToEffective };
+})();
+</script>
+
+<script>
+const { TYPES, fmt, pn, normalize, sim, readiness } = ENGINE;
+const MAX_DEBTS = 5;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const $ = s => document.querySelector(s);
+const pct = r => { const p = r * 100; return (Number.isInteger(p) ? p : +p.toFixed(1)) + '%'; };
+const bl = (t, n, a, r, m, arr = false, fee = '') => ({ t, n, a: String(a), r: String(r), m: String(m), fee: String(fee), arr, nn: '', pay: '', rf: '' });
+const ins = (n, nn, pay, rf = 0, arr = false) => ({ t: 'installment', n, a: '', r: '', m: '', fee: '', arr, nn: String(nn), pay: String(pay), rf: String(rf) });
+const PRESETS = {
+  P1: { label: 'P1 = นักศึกษาปีสุดท้าย หนี้ 2 ก้อน', extra: 1000, fin: [15000, 9000, 6000], debts: [bl('credit_card', 'บัตรเครดิต', 15000, 16, 750), ins('ผ่อนมือถือ', 12, 1500)] },
+  P2: { label: 'P2 = เด็กจบใหม่ หนี้ 4 ก้อน เงินสำรองยังน้อย', extra: 2500, fin: [28000, 14000, 20000], debts: [bl('student_loan', 'กยศ.', 80000, 1, 700), bl('credit_card', 'บัตรเครดิต', 32000, 16, 1600), bl('personal_loan', 'สินเชื่อส่วนบุคคล', 50000, 25, 2000), ins('ผ่อนโน้ตบุ๊ก', 12, 2000)] },
+  P3: { label: 'P3 = ฟรีแลนซ์ บัตร 2 ใบ + บัตรกดเงินสด', extra: 2000, fin: [30000, 15000, 30000], debts: [bl('credit_card', 'บัตร A', 20000, 16, 1000), bl('credit_card', 'บัตร B', 35000, 16, 1750), bl('credit_card', 'บัตรกดเงินสด', 25000, 25, 1250)] },
+  P4: { label: 'P4 = หนี้น้อย เงินสำรองเพียงพอ (ผ่านเกณฑ์พื้นฐาน)', extra: 1500, fin: [18000, 9000, 40000], debts: [bl('credit_card', 'บัตรเครดิต', 9000, 16, 450), bl('other', 'ยืมเพื่อน', 4000, 0, 500)] },
+  P5: { label: 'P5 = หนี้หนัก 5 ก้อน มีบัตร B ค้างชำระ', extra: 4000, fin: [35000, 18000, 15000], debts: [bl('student_loan', 'กยศ.', 45000, 1, 500), bl('credit_card', 'บัตร A', 7000, 16, 350), bl('credit_card', 'บัตร B', 19000, 16, 950, true), bl('personal_loan', 'กู้ส่วนบุคคล', 38000, 25, 1700), ins('ผ่อนแอร์', 10, 1100)] }
+};
+const state = { preset: 'P2', debts: [], extra: '', fin: { income: '', exp: '', sav: '' }, returns: [3, 6, 9] };
+
+function loadPreset(k) {
   const p = PRESETS[k];
   state.preset = k;
-  state.debts = p.debts.map(d => ({ n:d[0], a:String(d[1]), r:String(d[2]), m:String(d[3]) }));
+  state.debts = p.debts.map(d => ({ ...d }));
   state.extra = String(p.extra);
+  state.fin = { income: String(p.fin[0]), exp: String(p.fin[1]), sav: String(p.fin[2]) };
   $('#extra').value = fmt(p.extra);
-  renderChips(); renderRows(); renderResults();
+  $('#income').value = fmt(p.fin[0]); $('#expense').value = fmt(p.fin[1]); $('#saving').value = fmt(p.fin[2]);
+  renderChips(); renderDebts(); recompute();
 }
-function renderChips(){
+function renderChips() {
   const box = $('#chips');
   box.querySelectorAll('button').forEach(b => b.remove());
   Object.keys(PRESETS).forEach(k => {
@@ -229,57 +431,72 @@ function renderChips(){
     b.addEventListener('click', () => loadPreset(k));
     box.appendChild(b);
   });
-  $('#presetNote').textContent = (PRESETS[state.preset] ? PRESETS[state.preset].label : 'ข้อมูลของคุณเอง') + ' (ข้อมูลสมมุติ)';
+  $('#presetNote').textContent = (state.preset ? PRESETS[state.preset].label : 'ข้อมูลของคุณเอง') + ' (ข้อมูลสมมุติ)';
 }
-function renderRows(){
-  const box = $('#rows');
-  box.innerHTML = state.debts.map((d, i) => `
-    <div class="drow" data-i="${i}">
-      <input class="field" data-k="n" aria-label="ชื่อหนี้ ก้อนที่ ${i+1}" value="${esc(d.n)}" placeholder="ชื่อหนี้">
-      <input class="field" data-k="a" inputmode="decimal" aria-label="ยอดคงเหลือ ก้อนที่ ${i+1}" value="${esc(d.a ? fmt(num(d.a)) : '')}" placeholder="0">
-      <input class="field" data-k="r" inputmode="decimal" aria-label="ดอกเบี้ยต่อปี เปอร์เซ็นต์ ก้อนที่ ${i+1}" value="${esc(d.r)}" placeholder="0">
-      <input class="field" data-k="m" inputmode="decimal" aria-label="ยอดขั้นต่ำต่อเดือน ก้อนที่ ${i+1}" value="${esc(d.m ? fmt(num(d.m)) : '')}" placeholder="0">
-      <button class="x" type="button" data-del="${i}" aria-label="ลบหนี้ก้อนที่ ${i+1}">×</button>
-    </div>`).join('');
+const fv = v => { const n = pn(v); return n !== null && !Number.isNaN(n) ? fmt(n) : v; };
+function debtCard(d, i) {
+  const kind = TYPES[d.t].kind;
+  const opts = Object.keys(TYPES).map(k => `<option value="${k}"${k === d.t ? ' selected' : ''}>${TYPES[k].label}</option>`).join('');
+  const fields = kind === 'installment'
+    ? `<label>งวดที่เหลือ<input class="field" data-k="nn" inputmode="numeric" value="${esc(d.nn)}" placeholder="เช่น 9"></label>
+       <label>ยอดผ่อนต่องวด (บาท)<input class="field" data-k="pay" inputmode="decimal" value="${esc(fv(d.pay))}" placeholder="0"></label>
+       <label>ดอกเบี้ย flat ต่อปี (%)<input class="field" data-k="rf" inputmode="decimal" value="${esc(d.rf)}" placeholder="0 ถ้าผ่อน 0%"></label>`
+    : `<label>ยอดคงเหลือ (บาท)<input class="field" data-k="a" inputmode="decimal" value="${esc(fv(d.a))}" placeholder="0"></label>
+       <label>ดอกเบี้ยต่อปี (%)<input class="field" data-k="r" inputmode="decimal" value="${esc(d.r)}" placeholder="0 ถ้าไม่มี"></label>
+       <label>ขั้นต่ำต่อเดือน (บาท)<input class="field" data-k="m" inputmode="decimal" value="${esc(fv(d.m))}" placeholder="0"></label>
+       <label>ค่าธรรมเนียมรายปี (ถ้ามี)<input class="field" data-k="fee" inputmode="decimal" value="${esc(fv(d.fee))}" placeholder="0"></label>`;
+  return `<div class="dcard" data-i="${i}">
+    <div class="drow1"><select class="field" data-k="t" aria-label="ประเภทหนี้ ก้อนที่ ${i + 1}">${opts}</select>
+      <input class="field" data-k="n" value="${esc(d.n)}" placeholder="ชื่อหนี้" aria-label="ชื่อหนี้ ก้อนที่ ${i + 1}">
+      <button class="x" type="button" data-del="${i}" aria-label="ลบหนี้ก้อนที่ ${i + 1}">×</button></div>
+    <div class="dgrid">${fields}</div>
+    <label class="chk"><input type="checkbox" data-k="arr"${d.arr ? ' checked' : ''}> มียอดค้างชำระเกินกำหนด (ผิดนัด)</label>
+    <div class="msgs"></div></div>`;
+}
+function renderDebts() {
+  $('#debts').innerHTML = state.debts.map(debtCard).join('');
   $('#addBtn').disabled = state.debts.length >= MAX_DEBTS;
 }
-$('#rows').addEventListener('input', e => {
-  const row = e.target.closest('.drow'); if (!row) return;
-  const i = +row.dataset.i, k = e.target.dataset.k;
-  state.debts[i][k] = e.target.value;
-  state.preset = null; renderChips();
-  renderResults();
+$('#debts').addEventListener('input', e => {
+  const card = e.target.closest('.dcard'); if (!card) return;
+  const i = +card.dataset.i, k = e.target.dataset.k;
+  state.debts[i][k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+  state.preset = null; renderChips(); recompute();
 });
-$('#rows').addEventListener('change', e => {
+$('#debts').addEventListener('change', e => {
+  const card = e.target.closest('.dcard'); if (!card) return;
+  const i = +card.dataset.i;
+  if (e.target.dataset.k === 't') { state.debts[i].t = e.target.value; state.preset = null; renderChips(); renderDebts(); recompute(); return; }
   const k = e.target.dataset.k;
-  if (k === 'a' || k === 'm'){ const v = num(e.target.value); e.target.value = v ? fmt(v) : ''; }
+  if (['a', 'm', 'fee', 'pay'].includes(k)) { const v = pn(e.target.value); if (v !== null && !Number.isNaN(v)) e.target.value = fmt(v); }
 });
-$('#rows').addEventListener('click', e => {
+$('#debts').addEventListener('click', e => {
   const del = e.target.closest('[data-del]'); if (!del) return;
   state.debts.splice(+del.dataset.del, 1);
-  state.preset = null; renderChips(); renderRows(); renderResults();
+  state.preset = null; renderChips(); renderDebts(); recompute();
 });
 $('#addBtn').addEventListener('click', () => {
   if (state.debts.length >= MAX_DEBTS) return;
-  state.debts.push({ n:'', a:'', r:'', m:'' });
-  state.preset = null; renderChips(); renderRows();
-  const last = $('#rows').lastElementChild; if (last) last.querySelector('input').focus();
-  renderResults();
+  state.debts.push({ t: 'credit_card', n: '', a: '', r: '', m: '', fee: '', arr: false, nn: '', pay: '', rf: '' });
+  state.preset = null; renderChips(); renderDebts(); recompute();
+  const last = $('#debts').lastElementChild; if (last) last.querySelector('input').focus();
 });
-$('#extra').addEventListener('input', e => { state.extra = e.target.value; state.preset = null; renderChips(); renderResults(); });
-$('#extra').addEventListener('change', e => { const v = num(e.target.value); e.target.value = v ? fmt(v) : ''; });
-$('#calcBtn').addEventListener('click', () => { renderResults(); $('#results').scrollIntoView({ behavior:'smooth', block:'start' }); });
+[['#extra', v => state.extra = v], ['#income', v => state.fin.income = v], ['#expense', v => state.fin.exp = v], ['#saving', v => state.fin.sav = v]].forEach(([sel, set]) => {
+  $(sel).addEventListener('input', e => { set(e.target.value); state.preset = null; renderChips(); recompute(); });
+  $(sel).addEventListener('change', e => { const v = pn(e.target.value); if (v !== null && !Number.isNaN(v)) e.target.value = fmt(v); });
+});
+$('#calcBtn').addEventListener('click', () => { recompute(); $('#results').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
-function chartSVG(sMin, sAva, sSnow){
+function chartSVG(sMin, sAva, sSnow) {
   const W = 688, H = 236, X0 = 52, Y0 = 10, PW = 624, PH = 190;
   const maxV = sMin.totals[0] || 1;
   let g = '';
-  for (let i = 0; i <= 3; i++){
+  for (let i = 0; i <= 3; i++) {
     const y = Y0 + PH * i / 3;
     g += `<line x1="${X0}" x2="${X0 + PW}" y1="${y}" y2="${y}" stroke="var(--line)"/>`;
     g += `<text x="8" y="${y + 3}" font-size="10" fill="var(--muted)">${fmt(maxV * (1 - i / 3) / 1000)}k</text>`;
   }
-  [0,12,24,36,48,60].forEach(mo => { g += `<text x="${X0 + PW * mo / 60}" y="${Y0 + PH + 18}" font-size="10" text-anchor="middle" fill="var(--muted)">${mo}</text>`; });
+  [0, 12, 24, 36, 48, 60].forEach(mo => { g += `<text x="${X0 + PW * mo / 60}" y="${Y0 + PH + 18}" font-size="10" text-anchor="middle" fill="var(--muted)">${mo}</text>`; });
   g += `<text x="${X0 + PW}" y="${Y0 + PH + 32}" font-size="10" text-anchor="end" fill="var(--muted)">เดือน</text>`;
   const path = (s, color, dash) => {
     let d = '';
@@ -290,64 +507,127 @@ function chartSVG(sMin, sAva, sSnow){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟยอดหนี้รวมคงเหลือรายเดือน เปรียบเทียบสามแผน">${g}</svg>`;
 }
 
-function renderResults(){
-  const extra = num(state.extra);
-  const list = state.debts.map(d => ({ n: d.n.trim() || 'หนี้', a: num(d.a), r: num(d.r) / 100, m: num(d.m) })).filter(d => d.a > 0);
-  // warnings
-  const warns = [];
-  list.forEach(d => {
-    const mi = d.a * d.r / 12;
-    if (d.m <= 0) warns.push(`“${d.n}” ยังไม่ระบุยอดขั้นต่ำ ผลอาจไม่สมจริง`);
-    else if (d.m < mi) warns.push(`ยอดขั้นต่ำของ “${d.n}” (${fmt(d.m)}) ต่ำกว่าดอกเบี้ยรายเดือน (${fmt(mi)}) ยอดหนี้ก้อนนี้จะไม่ลดถ้าไม่โปะเพิ่ม ควรปรึกษาเจ้าหนี้`);
-  });
-  $('#warns').innerHTML = warns.map(w => `<div class="warn bad">${esc(w)}</div>`).join('');
+const GATE_TEXT = {
+  arrears: ok => ok ? 'ไม่มีหนี้ค้างชำระเกินกำหนด' : 'มีหนี้ค้างชำระ: จัดการค้างชำระหรือติดต่อเจ้าหนี้ก่อน',
+  minpay: (ok, r) => ok ? `รายได้หลังค่าใช้จ่ายและยอดขั้นต่ำเหลือ ${fmt(r.surplus)} บาทต่อเดือน` : `รายได้ไม่พอจ่ายค่าใช้จ่ายและยอดขั้นต่ำ (ขาด ${fmt(-r.surplus)} บาทต่อเดือน): ลดค่าใช้จ่ายหรือขอปรับโครงสร้างหนี้ก่อน`,
+  ef: (ok, r) => ok ? `เงินสำรองฉุกเฉิน ${r.efMonths.toFixed(1)} เดือน (เกณฑ์ขั้นต่ำ 3 เดือน)` : `เงินสำรองฉุกเฉิน ${r.efMonths.toFixed(1)} เดือน ยังไม่ถึง 3 เดือน: สะสมเงินสำรองก่อน`,
+  dsr: (ok, r) => ok ? `ภาระผ่อนขั้นต่ำ ${(r.dsr * 100).toFixed(0)}% ของรายได้ (เกณฑ์ไม่เกิน 40%)` : `ภาระผ่อนขั้นต่ำ ${(r.dsr * 100).toFixed(0)}% ของรายได้ เกิน 40%: ลดภาระหนี้ก่อน`
+};
 
-  if (!list.length){
-    $('#plans').innerHTML = '<div class="card empty" style="grid-column:1/-1">กรอกยอดหนี้อย่างน้อย 1 ก้อนเพื่อดูผล หรือกดเลือกตัวอย่าง P1-P5</div>';
-    $('#chart').innerHTML = ''; $('#order').innerHTML = ''; renderPV([]); return;
+function recompute() {
+  const extraN = pn(state.extra);
+  const extra = extraN === null || Number.isNaN(extraN) || extraN < 0 ? 0 : extraN;
+  const globalMsgs = [];
+  if (extraN !== null && (Number.isNaN(extraN) || extraN < 0)) globalMsgs.push(['err', 'เงินโปะเพิ่มต้องเป็นตัวเลขและไม่ติดลบ']);
+  // normalize each debt, show messages on cards
+  const norm = state.debts.map(normalize);
+  const cards = document.querySelectorAll('.dcard');
+  norm.forEach((n, i) => {
+    const el = cards[i] && cards[i].querySelector('.msgs'); if (!el) return;
+    el.innerHTML = n.errors.map(m => `<div class="msg err">${esc(m)}</div>`).join('') +
+      n.warns.map(m => `<div class="msg warn">${esc(m)}</div>`).join('') +
+      n.info.map(m => `<div class="msg info">${esc(m)}</div>`).join('');
+  });
+  const bad = norm.filter(n => n.errors.length).length;
+  if (bad) globalMsgs.push(['err', `มี ${bad} รายการที่ต้องแก้ไขก่อน ระบบยังไม่นำรายการเหล่านี้ไปคำนวณ`]);
+  const list = norm.filter(n => n.d).map(n => n.d);
+  const rd = list.length ? readiness({ income: state.fin.income, exp: state.fin.exp, sav: state.fin.sav }, list, extra) : null;
+  if (rd && rd.errors && rd.errors.length) rd.errors.forEach(m => globalMsgs.push(['err', m]));
+  if (rd && rd.ready) {
+    if (!rd.extraOK) globalMsgs.push(['warn', `เงินโปะเพิ่ม (${fmt(extra)}) มากกว่ารายได้ที่เหลือหลังค่าใช้จ่ายและยอดขั้นต่ำ (${fmt(Math.max(0, rd.surplus))}) แผนนี้อาจทำไม่ได้จริง`]);
+    if (rd.exp > rd.income) globalMsgs.push(['warn', 'ค่าใช้จ่ายจำเป็นมากกว่ารายได้ ตรวจสอบตัวเลขอีกครั้ง']);
+  }
+  $('#warns').innerHTML = globalMsgs.map(([c, m]) => `<div class="msg ${c}">${esc(m)}</div>`).join('');
+
+  if (!list.length) {
+    $('#plans').innerHTML = '<div class="card empty" style="grid-column:1/-1">กรอกหนี้อย่างน้อย 1 ก้อนให้ครบถ้วนเพื่อดูผล หรือกดเลือกตัวอย่าง P1-P5</div>';
+    $('#readiness').innerHTML = ''; $('#chart').innerHTML = ''; $('#order').innerHTML = ''; renderPV(list, rd); return;
   }
   const sMin = sim(list, extra, 'min'), sAva = sim(list, extra, 'ava'), sSnow = sim(list, extra, 'snow');
   const month = s => s.month ? s.month + ' เดือน' : 'เกิน 120 เดือน';
-  const interestLine = s => (s.month ? 'ดอกเบี้ยรวม ' : 'ดอกเบี้ย 120 เดือนแรก ') + fmt(s.interest) + ' บาท';
+  const costWord = list.some(d => d.fee) ? 'ดอกเบี้ยและค่าธรรมเนียม' : 'ดอกเบี้ย';
+  const costLine = s => (s.month ? costWord + 'รวม ' : costWord + ' 120 เดือนแรก ') + fmt(s.interest) + ' บาท';
   const saveAva = sMin.interest - sAva.interest, diff = sSnow.interest - sAva.interest;
   const atLeast = sMin.month ? '' : 'อย่างน้อย ';
-  const avaNote = saveAva > 0.5 ? `ประหยัดกว่าจ่ายขั้นต่ำ${atLeast ? '' : ' '}${atLeast}${fmt(saveAva)} บาท` : 'ใกล้เคียงกับการจ่ายขั้นต่ำ';
-  const snowNote = 'ปิดหนี้ก้อนเล็กเร็ว · ' + (diff > 0.5 ? `ดอกเบี้ยมากกว่า Avalanche ${fmt(diff)} บาท` : 'ดอกเบี้ยเท่า Avalanche');
+  const avaNote = saveAva > 0.5 ? `ประหยัดกว่าจ่ายขั้นต่ำ ${atLeast}${fmt(saveAva)} บาท` : 'ใกล้เคียงกับการจ่ายขั้นต่ำ';
+  const snowNote = 'ปิดหนี้ก้อนเล็กเร็ว · ' + (diff > 0.5 ? `${costWord}มากกว่า Avalanche ${fmt(diff)} บาท` : `${costWord}เท่า Avalanche`);
   $('#plans').innerHTML = `
-    <article class="plan"><span class="t">จ่ายขั้นต่ำอย่างเดียว</span><span class="big">${month(sMin)}</span><span class="s1">${interestLine(sMin)}</span><span class="s2">ใช้เป็นฐานเปรียบเทียบ</span></article>
-    <article class="plan hl"><span class="pill b-green">ประหยัดดอกเบี้ยที่สุด</span><span class="t">Avalanche · ดอกเบี้ยสูงก่อน</span><span class="big">${month(sAva)}</span><span class="s1">${interestLine(sAva)}</span><span class="s2">${avaNote}</span></article>
-    <article class="plan"><span class="t">Snowball · ยอดน้อยก่อน</span><span class="big">${month(sSnow)}</span><span class="s1">${interestLine(sSnow)}</span><span class="s2">${snowNote}</span></article>`;
+    <article class="plan"><span class="t">จ่ายขั้นต่ำอย่างเดียว</span><span class="big">${month(sMin)}</span><span class="s1">${costLine(sMin)}</span><span class="s2">ใช้เป็นฐานเปรียบเทียบ</span></article>
+    <article class="plan hl"><span class="pill b-green">ประหยัดที่สุด</span><span class="t">Avalanche · ดอกเบี้ยสูงก่อน</span><span class="big">${month(sAva)}</span><span class="s1">${costLine(sAva)}</span><span class="s2">${avaNote}</span></article>
+    <article class="plan"><span class="t">Snowball · ยอดน้อยก่อน</span><span class="big">${month(sSnow)}</span><span class="s1">${costLine(sSnow)}</span><span class="s2">${snowNote}</span></article>`;
+  renderReadiness(rd);
   $('#chart').innerHTML = chartSVG(sMin, sAva, sSnow);
-  const order = list.map((d, i) => ({ ...d, i })).sort((a, b) => b.r - a.r || a.i - b.i);
+  const order = list.map((d, i) => ({ ...d, i })).sort((a, b) => (b.r + b.fee / b.a) - (a.r + a.fee / a.a) || a.i - b.i);
   $('#order').innerHTML = order.map((d, k) => `
-    <div class="orow"><span class="rank${k === 0 ? ' first' : ''}">${k + 1}</span><span class="n">${esc(d.n)}</span><span class="r">ดอกเบี้ย ${pct(d.r)}</span>
+    <div class="orow"><span class="rank${k === 0 ? ' first' : ''}">${k + 1}</span><span class="n">${esc(d.n)}</span><span class="r">${TYPES[d.t].label.split(' / ')[0]} · ${pct(d.r)}</span>
     <span class="pill b-blue">${sAva.done[d.i] ? 'ปิดหนี้เดือนที่ ' + sAva.done[d.i] : 'ยังไม่ปิดใน 120 เดือน'}</span></div>`).join('');
-  renderPV(list);
+  renderPV(list, rd);
 }
 
-function buildPVHead(){
-  $('#pv').innerHTML = `<div class="h">หนี้</div><div class="h">ดอกเบี้ย/ปี</div>` +
-    state.returns.map((v, i) => `<div class="h">ผลตอบแทน <input class="field" inputmode="decimal" data-ret="${i}" value="${v}" aria-label="ผลตอบแทนสมมติ ช่อง ${i+1} เปอร์เซ็นต์ต่อปี"> %</div>`).join('') +
-    '<div id="pvBody" style="display:contents"></div>';
+function renderReadiness(rd) {
+  const box = $('#readiness');
+  if (!rd || !rd.ready) {
+    box.innerHTML = '<h3>คะแนนความพร้อมทางการเงิน</h3><p class="note" style="margin-top:8px">กรอกรายได้ ค่าใช้จ่ายจำเป็น และเงินสำรองฉุกเฉินในขั้นที่ 2 เพื่อดูคะแนนและเกณฑ์พื้นฐาน</p>';
+    return;
+  }
+  const bars = [
+    ['เงินสำรองฉุกเฉิน', rd.comp.ef, 30], ['ภาระผ่อนต่อรายได้', rd.comp.dsr, 30],
+    ['ความสามารถชำระ (เงินเหลือ)', rd.comp.cap, 25], ['ไม่มีหนี้ค้างชำระ', rd.comp.arr, 15]
+  ].map(([t, v, mx]) => `<div class="bar"><span>${t}</span><div class="tr"><div class="fl" style="width:${(v / mx * 100).toFixed(0)}%"></div></div><span>${v.toFixed(0)}/${mx}</span></div>`).join('');
+  const gates = rd.gates.map(g => `<div class="gate ${g.pass ? 'ok' : 'no'}"><b>${g.pass ? '✓' : '✗'}</b><span>${GATE_TEXT[g.id](g.pass, rd)}</span></div>`).join('');
+  box.innerHTML = `<h3>คะแนนความพร้อมทางการเงิน และเกณฑ์พื้นฐาน</h3>
+    <div class="score"><div class="scorebig">${rd.score}<small> / 100</small><div class="note" style="font-weight:500;margin-top:6px;font-size:12px">${rd.level}${rd.eligible ? '' : ' · แต่ยังไม่ผ่านเกณฑ์พื้นฐานบางข้อ'}</div></div><div class="bars">${bars}</div></div>
+    <div class="gates">${gates}</div>
+    <p class="note" style="margin-top:10px">คะแนนเป็นการออกแบบเบื้องต้นสำหรับเดโม (น้ำหนัก 30/30/25/15 และเกณฑ์เงินสำรอง 3 เดือน ภาระผ่อนไม่เกิน 40% เป็นเกณฑ์ทั่วไปที่ต้องตรวจสอบเพิ่ม) ไม่ใช่การประเมินสินเชื่อ</p>`;
+}
+
+function renderPV(list, rd) {
+  const box = $('#pvBox');
+  const head = '<p class="note" style="font-size:12px">เทียบดอกเบี้ยหนี้ (ต้นทุนแน่นอน) กับผลตอบแทนสมมติ (ไม่แน่นอน) แต่ระบบจะแสดงข้อมูลนี้ต่อเมื่อผ่านเกณฑ์พื้นฐานทั้ง 4 ข้อ เพราะผลตอบแทนสมมติอย่างเดียวไม่ควรใช้ตัดสินใจ</p>';
+  if (!list.length) { box.innerHTML = head; return; }
+  if (!rd || !rd.ready) {
+    box.innerHTML = head + '<div class="lock"><b>ยังแสดงข้อมูลเรื่องลงทุนไม่ได้</b>กรอกรายได้ ค่าใช้จ่ายจำเป็น และเงินสำรองฉุกเฉินในขั้นที่ 2 ก่อน เพื่อให้ระบบตรวจเกณฑ์พื้นฐาน</div>';
+    return;
+  }
+  if (!rd.eligible) {
+    const fails = rd.gates.filter(g => !g.pass).map(g => `<li>${GATE_TEXT[g.id](false, rd)}</li>`).join('');
+    box.innerHTML = head + `<div class="lock"><b>ยังไม่ควรพิจารณาลงทุนควบคู่ในตอนนี้</b>ยังไม่ผ่านเกณฑ์พื้นฐาน:<ul class="list">${fails}</ul>
+      <span>ระบบจึงไม่แสดงการเทียบผลตอบแทน เพื่อป้องกันการเข้าใจผิดว่าลงทุนได้ทันที เมื่อผ่านครบทุกข้อแล้วจึงจะแสดงตารางเปรียบเทียบ</span></div>`;
+    return;
+  }
+  box.innerHTML = head + `<p class="note" style="font-size:12px">ผลตอบแทน 3 ช่องเป็นสมมติฐานเพื่อสาธิต ปรับตัวเลขได้ ไม่ใช่การคาดการณ์</p>
+    <div class="pvscroll"><div class="pvtable" id="pv"></div></div>
+    <div class="warn">ผ่านเกณฑ์พื้นฐานไม่ได้แปลว่าควรลงทุนทั้งหมด: ตารางนี้เป็นเพียงข้อมูลประกอบ ผลตอบแทนไม่รับประกันและผลในอดีตไม่ได้บ่งชี้อนาคต ไม่ควรหยุดจ่ายขั้นต่ำเพื่อไปลงทุน และไม่แนะนำให้กู้หรือใช้บัตรเพิ่มเพื่อลงทุน</div>`;
+  $('#pv').innerHTML = '<div class="h">หนี้</div><div class="h">ดอกเบี้ย/ปี</div>' +
+    state.returns.map((v, i) => `<div class="h">ผลตอบแทน <input class="field" inputmode="decimal" data-ret="${i}" value="${v}" aria-label="ผลตอบแทนสมมติ ช่อง ${i + 1} เปอร์เซ็นต์ต่อปี"> %</div>`).join('') +
+    list.map(d => {
+      let cells = '';
+      state.returns.forEach(ret => {
+        const eff = d.r + d.fee / d.a;
+        if (eff > ret / 100) cells += '<div class="c"><span class="pill b-red">โปะหนี้ก่อน</span></div>';
+        else cells += `<div class="c"><span class="pill b-green">${d.r === 0 && !d.fee ? 'ไม่ต้องรีบโปะ · พิจารณาลงทุนควบคู่ได้' : 'พิจารณาลงทุนควบคู่ได้'}</span></div>`;
+      });
+      return `<div class="c nm">${esc(d.n)}</div><div class="c">${pct(d.r)}</div>${cells}`;
+    }).join('');
   $('#pv').querySelectorAll('[data-ret]').forEach(inp => inp.addEventListener('input', e => {
-    state.returns[+e.target.dataset.ret] = num(e.target.value);
-    renderResults();
+    const v = pn(e.target.value);
+    state.returns[+e.target.dataset.ret] = v === null || Number.isNaN(v) ? 0 : v;
+    renderPVBody(list);
   }));
 }
-function renderPV(list){
-  const body = $('#pvBody'); if (!body) return;
-  body.innerHTML = list.map(d => {
-    let cells = '';
+function renderPVBody(list) {
+  const cells = document.querySelectorAll('#pv .c'); cells.forEach(c => c.remove());
+  const pv = $('#pv');
+  pv.insertAdjacentHTML('beforeend', list.map(d => {
+    let out = '';
     state.returns.forEach(ret => {
-      const r = ret / 100;
-      if (d.r > r) cells += '<div class="c"><span class="pill b-red">โปะหนี้ก่อน</span></div>';
-      else cells += `<div class="c"><span class="pill b-green">${d.r === 0 ? 'ไม่ต้องรีบโปะ · ลงทุนควบคู่ได้' : 'ลงทุนควบคู่ได้'}</span></div>`;
+      const eff = d.r + d.fee / d.a;
+      out += eff > ret / 100 ? '<div class="c"><span class="pill b-red">โปะหนี้ก่อน</span></div>' : `<div class="c"><span class="pill b-green">${d.r === 0 && !d.fee ? 'ไม่ต้องรีบโปะ · พิจารณาลงทุนควบคู่ได้' : 'พิจารณาลงทุนควบคู่ได้'}</span></div>`;
     });
-    return `<div class="c nm">${esc(d.n)}</div><div class="c">${pct(d.r)}</div>${cells}`;
-  }).join('');
+    return `<div class="c nm">${esc(d.n)}</div><div class="c">${pct(d.r)}</div>${out}`;
+  }).join(''));
 }
 
-buildPVHead();
 loadPreset('P2');
 </script>
 </body>
